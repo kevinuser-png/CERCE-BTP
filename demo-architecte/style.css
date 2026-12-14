@@ -1,0 +1,86 @@
+:root { --or:#9a7b3f; --noir:#1b1b1b; --gris:#f3f2ef; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,sans-serif; color:var(--noir); line-height:1.5; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:16px; background:var(--noir); color:#fff; position:sticky; top:0; }
+nav { display:flex; flex-wrap:wrap; gap:14px; }
+nav a { color:#fff; text-decoration:none; }
+main { max-width:1000px; margin:auto; padding:16px; min-height:70vh; }
+section { display:none; }
+section.actif { display:block; animation:entree .4s; }
+@keyframes entree { from { opacity:0; transform:translateY(8px); } }
+.banniere { background:linear-gradient(#0006,#0006),url(images/villa1.jpg) center/cover; color:#fff; padding:80px 24px; border-radius:12px; }
+.grille { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:16px 0; }
+.carte { background:var(--gris); border-radius:12px; overflow:hidden; }
+.carte > div { padding:14px; }
+img { width:100%; display:block; }
+.carte img { height:220px; object-fit:contain; background:#fff; }
+.btn { display:inline-block; background:var(--or); color:#fff; border:0; padding:10px 18px; border-radius:6px; text-decoration:none; cursor:pointer; font-size:1rem; }
+input, textarea, select { padding:10px; border:1px solid #ccc; border-radius:6px; font:inherit; }
+form { display:grid; gap:10px; max-width:500px; }
+.plan { position:relative; max-width:500px; }
+.plan::after { content:"DÉMONSTRATION"; position:absolute; top:45%; left:8%; font-size:2rem; color:#0003; pointer-events:none; transform:rotate(-20deg); }
+footer { background:var(--noir); color:#ccc; text-align:center; padding:20px; }
+[hidden] { display:none !important; }
+.bulle { background:var(--gris); padding:10px 14px; border-radius:12px; max-width:80%; white-space:pre-wrap; }
+.bulle.arch { margin-left:auto; background:#efe6d2; }
+#envoi { max-width:none; }
+
+/* Page de connexion : bleu, blanc, noir */
+body:has(#connexion.actif) { background:#eef2f7; }
+body:has(#connexion.actif) header, body:has(#connexion.actif) footer { display:none; }
+#connexion.actif { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:48px; min-height:90vh; }
+.intro { max-width:380px; text-align:center; }
+.intro h1 { color:#1459c7; font-size:2.6rem; margin:0; }
+.intro p { color:#111; font-size:1.2rem; }
+.boite { width:100%; max-width:380px; background:#fff; color:#111; padding:22px; border-radius:12px; box-shadow:0 6px 24px #0002; display:grid; gap:12px; }
+.boite h2 { margin:0; text-align:center; }
+.boite hr { width:100%; border:0; border-top:1px solid #ddd; }
+.boite input, .boite button { width:100%; padding:13px; border-radius:8px; font:inherit; }
+.boite .btn { background:#1459c7; font-weight:700; }
+#visiteur { background:#111; color:#fff; border:0; cursor:pointer; }
+#admin-demo { background:none; border:0; color:#1459c7; cursor:pointer; }
+.liens { display:flex; gap:8px; }
+.liens button { border:0; cursor:pointer; background:#111; color:#fff; }
+#bascule { background:#e7effb; color:#1459c7; }
+.tableau a { background:#1459c7; color:#fff; padding:22px; border-radius:12px; text-align:center; font-weight:700; text-decoration:none; }
+.tableau a:last-child { background:#111; }
+nav a[href="#bio"] { color:#8ab8ff; }
+
+/* Identité CERCE-BTP */
+:root { --or:#990000; }
+.marque { display:flex; align-items:center; gap:8px; }
+.marque img { width:40px; height:40px; object-fit:contain; background:#fff; border-radius:50%; }
+.intro img { width:150px; margin:0 auto 8px; }
+.entete { text-align:center; } .entete img { width:140px; margin:auto; }
+.etages { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+.etages img { height:240px; object-fit:contain; }
+#profil h3 { color:#990000; border-bottom:3px solid #ffcc33; padding-bottom:4px; }
+.badges { display:flex; flex-wrap:wrap; gap:8px; padding:0; list-style:none; }
+.badges li { background:#ffcc33; padding:4px 12px; border-radius:20px; font-weight:600; }
+
+/* Bordeaux et jaune, vert pour payer et valider, bleu pour les liens */
+:root { --or:#7a0019; }
+header { background:#7a0019; border-bottom:4px solid #ffc82c; }
+main a:not(.btn) { color:#1459c7; }
+#profil h3 { color:#7a0019; border-color:#ffc82c; }
+.boite .btn { background:#7a0019; } .intro h1 { color:#7a0019; } #bascule { background:#ffc82c; color:#3d000c; }
+.btn.vert { background:#15803d; }
+.commande { border-left:6px solid #ffc82c; background:var(--gris); padding:14px; margin:14px 0; border-radius:8px; }
+.etat { padding:3px 10px; border-radius:20px; background:#ffc82c; font-weight:600; }
+.etat.valide { background:#15803d; color:#fff; } .etat.refuse { background:#7a0019; color:#fff; }
+.moyen { display:flex; align-items:center; gap:10px; background:#fff; border:1px solid #ccc; border-radius:8px; padding:8px; }
+.moyen img { width:84px; flex:none; border-radius:6px; }
+.moyen:has(:checked) { border:2px solid #15803d; } .moyen:has(:disabled) { opacity:.5; }
+input[type=file] { display:block; max-width:100%; }
+form { grid-template-columns:minmax(0,1fr); } input, textarea, select { min-width:0; max-width:100%; } header { position:static; }
+
+.contacts a { display:inline-block; margin:6px 10px; color:#ffc82c; }
+body:has(#connexion.actif) footer.contacts { display:block; background:#7a0019; }
+#visiteur, section#villas { display:block; }
+#profil .entete img { max-width:140px; }
+
+.vitrine { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.vitrine img { height:190px; object-fit:cover; border-radius:10px; border-bottom:5px solid #ffc82c; }
+.vitrine img[src$=".png"] { object-fit:contain; background:#f3f2ef; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+main h1 { color:#7a0019; line-height:1.2; } header .btn.vert { font-size:.85rem; padding:8px 12px; }

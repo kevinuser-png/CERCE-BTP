@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERCE-BTP – Administration</title><link rel="icon" href="images/logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><header><strong class="marque"><img src="images/logo.png" alt="">CERCE-BTP · Admin</strong><a id="versClient" class="btn vert" href="client.html#paiements" hidden>Retour à l’espace client</a>
+<nav><a href="#demandes">Demandes</a><a href="#batiments">Bâtiments</a><a href="#moderation">Avis</a><a href="#paiements">Paiements</a><a href="#messagerie">Messagerie</a><a href="#" id="sortir">Déconnexion</a></nav></header>
+<main>
+<section id="demandes"><h2>Demandes de plans</h2><div class="grille" id="stats"></div><div id="listeDemandes"></div></section>
+<section id="batiments"><h2>Bâtiments</h2>
+<form id="formPlan"><input name="nom" placeholder="Nom du bâtiment" required>
+<select name="type"><option>Maison</option><option>Villa</option><option>Immeuble</option></select>
+<input name="surface" type="number" min="1" placeholder="Superficie (m²)" required>
+<input name="chambres" type="number" min="0" placeholder="Chambres" required>
+<input name="etages" type="number" min="1" placeholder="Étages" required>
+<textarea name="texte" placeholder="Description" required></textarea>
+<label>Photos<br><input name="photos" type="file" accept="image/*" multiple required></label>
+<button class="btn">Ajouter</button><p id="infoPlan"></p></form><div id="mesPlans"></div></section>
+<section id="moderation"><h2>Avis</h2><div id="avisListe"></div></section>
+<section id="paiements"><h2>Devis et paiements</h2><div id="listeCommandes"></div></section>
+<section id="messagerie"><h2>Messagerie</h2><select id="client" aria-label="Client"></select><div id="messages"></div>
+<form id="envoi"><textarea id="texte" placeholder="Votre réponse" maxlength="2000" required></textarea><button class="btn">Envoyer</button></form></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="api.js"></script><script src="demo.js"></script><script src="common.js"></script>
+<script src="admin.js"></script><script src="paiement-config.js"></script><script src="commandes.js"></script><script src="porte.js"></script></body></html>

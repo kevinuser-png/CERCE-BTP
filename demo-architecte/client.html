@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERCE-BTP – Espace client</title><link rel="icon" href="images/logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><header><strong class="marque"><img src="images/logo.png" alt="">CERCE-BTP · Client</strong><a id="versAdmin" class="btn vert" href="admin.html#paiements" hidden>Espace administrateur (démo)</a>
+<nav><a href="#galerie">Bâtiments</a><a href="#demande">Sur mesure</a><a href="#paiements">Mes plans</a><a href="#chat">Discussion</a><a href="#avis">Cabinet &amp; avis</a><a href="#" id="sortir">Déconnexion</a></nav></header>
+<main>
+<section id="galerie"><h2 id="salut"></h2><div class="grille" id="liste"></div></section>
+<section id="demande"><h2>Plan sur mesure</h2>
+<form id="form">
+<input name="lieu" placeholder="Localisation du terrain" required>
+<input name="dim" placeholder="Dimensions du terrain (ex. 20 × 25 m)" required>
+<input name="chambres" type="number" min="1" placeholder="Nombre de chambres" required>
+<input name="etages" type="number" min="1" placeholder="Nombre d’étages" required>
+<input name="budget" placeholder="Budget indicatif">
+<textarea name="description" placeholder="Description du projet" required></textarea>
+<button class="btn">Envoyer</button><p id="ok"></p></form>
+<h3>Mes demandes</h3><div id="mesDemandes"></div></section>
+<section id="paiements"><h2>Mes plans et paiements</h2><button class="btn" data-devis="Plan sur mesure">Demander un devis sur mesure</button><form id="surMesure" hidden><input name="nom" placeholder="Votre nom" maxlength="60" required><input name="tel" type="tel" placeholder="Téléphone" maxlength="30" required><textarea name="desc" placeholder="Décrivez votre projet" maxlength="180" required></textarea><button class="btn vert">Envoyer ma demande</button></form><div id="mesCommandes"></div></section>
+<section id="chat"><h2>Discussion avec l’architecte</h2><div id="messages"></div>
+<form id="envoi"><textarea id="texte" placeholder="Votre message" maxlength="2000" required></textarea><button class="btn">Envoyer</button></form></section>
+<section id="avis"><div id="profil"></div>
+<h3>Avis</h3><div id="lesAvis"></div>
+<form id="formAvis"><select name="note" aria-label="Note"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+<textarea name="texte" placeholder="Votre appréciation" maxlength="1000" required></textarea>
+<button class="btn">Envoyer mon avis</button><p id="infoAvis"></p></form></section>
+</main>
+<footer class="contacts"><p>Nous contacter</p>
+<a href="tel:+23569506055">+235 69 50 60 55</a> <a href="tel:+237697785090">+237 697 78 50 90</a>
+<a href="https://wa.me/23569506055">WhatsApp</a> <a href="mailto:walirafils@gmail.com">walirafils@gmail.com</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="api.js"></script><script src="demo.js"></script><script src="common.js"></script><script src="profil.js"></script>
+<script src="client.js"></script><script src="paiement-config.js"></script><script src="commandes.js"></script><script src="porte.js"></script></body></html>

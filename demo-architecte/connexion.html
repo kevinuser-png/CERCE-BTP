@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERCE-BTP – Connexion</title><link rel="icon" href="images/logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><header><strong class="marque"><img src="images/logo.png" alt="">CERCE-BTP</strong></header>
+<main><section id="connexion" class="actif">
+<div class="intro"><img src="images/logo.png" alt="Logo CERCE-BTP"><h1>CERCE-BTP</h1><p>Connectez-vous pour demander un plan et discuter avec l’ingénieur.</p><p><a href="index.html">Retour à l’accueil</a></p></div>
+<div class="boite">
+<form id="login"><h2>Connexion</h2>
+<input name="email" type="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail" required>
+<input name="mdp" type="password" placeholder="Mot de passe" aria-label="Mot de passe" required>
+<button class="btn">Se connecter</button></form>
+<form id="inscription" hidden><h2>Créer un compte</h2>
+<input name="nom" placeholder="Nom" aria-label="Nom" required>
+<input name="tel" type="tel" placeholder="Téléphone" aria-label="Téléphone" required>
+<input name="email" type="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail" required>
+<input name="mdp" type="password" minlength="8" placeholder="Mot de passe (8 caractères min.)" aria-label="Mot de passe" required>
+<button class="btn">Créer mon compte</button></form>
+<p id="info" role="status"></p><hr>
+<button type="button" id="bascule">Créer un compte</button>
+</div></section></main>
+<footer class="contacts"><p>Nous contacter</p>
+<a href="tel:+23569506055">+235 69 50 60 55</a> <a href="tel:+237697785090">+237 697 78 50 90</a>
+<a href="https://wa.me/23569506055">WhatsApp</a> <a href="mailto:walirafils@gmail.com">walirafils@gmail.com</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="api.js"></script><script src="demo.js"></script><script src="common.js"></script>
+<script>
+const go = async () => { const p = await API.profil(); if (p) location.replace(p.role === "admin" ? "admin.html" : "client.html"); };
+if (MODE_SUPABASE) go().catch(() => {});
+$("#bascule").onclick = () => { const c = $("#inscription").hidden; $("#inscription").hidden = !c; $("#login").hidden = c; $("#bascule").textContent = c ? "J’ai déjà un compte" : "Créer un compte"; $("#info").textContent = ""; };
+const soumettre = (f, action) => f.onsubmit = async e => {
+  e.preventDefault(); $("#info").textContent = "…";
+  try { await action(Object.fromEntries(new FormData(f))); } catch (x) { $("#info").textContent = "Échec : " + x.message; }
+};
+soumettre($("#login"), async d => { await API.connexion(d.email.trim(), d.mdp); await go(); });
+soumettre($("#inscription"), async d => {
+  const r = await API.inscription({ ...d, email: d.email.trim() });
+  if (r.session) await go(); else $("#info").textContent = "Compte créé. Confirmez votre e-mail, puis connectez-vous.";
+});
+if (DEMO) {
+  document.querySelectorAll("#login input").forEach(i => i.required = false);
+  $("#login").onsubmit = e => { e.preventDefault(); sessionStorage.setItem("cerce-co", "1"); location.href = "client.html"; };
+  $("#bascule").hidden = true;
+}
+</script></body></html>
